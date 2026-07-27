@@ -239,13 +239,14 @@ class GeminiClient(GenAIClient):
                         parts.append(types.Part.from_text(text=" "))
                     gemini_messages.append(types.Content(role="model", parts=parts))
                 elif role == "tool":
-                    # Handle tool response
+                    # Handle tool response, "function" is not supported in gemini
+                    # function responses are sent back as role "user".
                     response_payload = (
                         content if isinstance(content, dict) else {"result": content}
                     )
                     gemini_messages.append(
                         types.Content(
-                            role="function",
+                            role="user",
                             parts=[
                                 types.Part.from_function_response(
                                     name=msg.get("name")
@@ -495,13 +496,14 @@ class GeminiClient(GenAIClient):
                         parts.append(types.Part.from_text(text=" "))
                     gemini_messages.append(types.Content(role="model", parts=parts))
                 elif role == "tool":
-                    # Handle tool response
+                    # Handle tool response, "function" is not supported in gemini
+                    # function responses are sent back as role "user".
                     response_payload = (
                         content if isinstance(content, dict) else {"result": content}
                     )
                     gemini_messages.append(
                         types.Content(
-                            role="function",
+                            role="user",
                             parts=[
                                 types.Part.from_function_response(
                                     name=msg.get("name")
